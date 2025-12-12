@@ -61,17 +61,46 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
+
+
+
+
+
       // The 'body' is the main content area of the screen, below the AppBar.
-      body: Center(
-        child: Text(
-          'Hello World ',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.blue,
-          ),
+      //CONTAINER WIDGET & PROPERTIES
+      body: Container(
+
+        height: 200,
+        width: 150,
+        
+        // CONTAINER'S UNIQUE PROPERTY: 'decoration'
+        // Creates a visible boundary (border) for the box.
+        decoration: BoxDecoration(
+          color: Colors.red.shade100,
+          border: Border.all(color: Colors.red.shade700, width: 3),
+          borderRadius: BorderRadius.circular(8.0),
         ),
+
+        // CONTAINER'S PADDING: This creates INTERNAL space
+        // It pushes the text content 30 pixels away from the red border on all sides.
+        padding: EdgeInsets.all(30),
+        // padding: EdgeInsets.fromLTRB(50, 20, 0, 10),
+
+        child: Text('Hello world wihin a container widget', 
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 15),
+        ),
+
       ),
+
+
+
+
+
+
+
+
+
 
       bottomNavigationBar: NavigationBar(
         selectedIndex:
@@ -83,7 +112,6 @@ class HomeScreen extends StatelessWidget {
         },
 
         destinations: [
-
           // 1. Home Page Tab (Left)
           NavigationDestination(
             // The icon when the item is NOT selected (often outlined).
