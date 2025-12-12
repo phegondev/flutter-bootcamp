@@ -63,42 +63,37 @@ class HomeScreen extends StatelessWidget {
 
 
 
-
-
-
       // The 'body' is the main content area of the screen, below the AppBar.
-      //CONTAINER WIDGET & PROPERTIES
-      body: Container(
+      //Padding WIDGET & PROPERTIES
+      body: Padding(
+        //   // padding: const EdgeInsets.all(20.0),
+        //   // padding: const EdgeInsets.fromLTRB(50.0, 20.0, 0, 0),
+        padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),
 
-        height: 200,
-        width: 150,
-        
-        // CONTAINER'S UNIQUE PROPERTY: 'decoration'
-        // Creates a visible boundary (border) for the box.
-        decoration: BoxDecoration(
-          color: Colors.red.shade100,
-          border: Border.all(color: Colors.red.shade700, width: 3),
-          borderRadius: BorderRadius.circular(8.0),
+        child: Container(
+          height: 200,
+          width: 150,
+
+          // CONTAINER'S UNIQUE PROPERTY: 'decoration'
+          // Creates a visible boundary (border) for the box.
+          decoration: BoxDecoration(
+            color: Colors.red.shade100,
+            border: Border.all(color: Colors.red.shade700, width: 3),
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+
+          // CONTAINER'S PADDING: This creates INTERNAL space
+          // It pushes the text content 30 pixels away from the red border on all sides.
+          padding: EdgeInsets.all(30),
+
+          // padding: EdgeInsets.fromLTRB(50, 20, 0, 10),
+          child: Text(
+            'Hello world wihin a container widget inside a padding widget',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 15),
+          ),
         ),
-
-        // CONTAINER'S PADDING: This creates INTERNAL space
-        // It pushes the text content 30 pixels away from the red border on all sides.
-        padding: EdgeInsets.all(30),
-        // padding: EdgeInsets.fromLTRB(50, 20, 0, 10),
-
-        child: Text('Hello world wihin a container widget', 
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 15),
-        ),
-
       ),
-
-
-
-
-
-
-
 
 
 
