@@ -50,7 +50,7 @@ class HomeScreen extends StatelessWidget {
 
         // The background color of the AppBar.
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-        
+
         // The 'actions' property is a list of widgets displayed on the right side of the AppBar.
         actions: [
           IconButton(onPressed: () {}, icon: Icon(Icons.search)),
@@ -58,6 +58,55 @@ class HomeScreen extends StatelessWidget {
           //the size box is used to add empty space
           SizedBox(width: 10),
           Icon(Icons.account_circle, size: 28, color: Colors.grey),
+        ],
+      ),
+
+      // The 'body' is the main content area of the screen, below the AppBar.
+      body: Center(
+        child: Text(
+          'Hello World ',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.blue,
+          ),
+        ),
+      ),
+
+      bottomNavigationBar: NavigationBar(
+        selectedIndex:
+            0, //since this is a stateless widget we hardcoded it to zero
+        // It runs when a user taps a bar item.
+        onDestinationSelected: (int index) {
+          // You would typically use a State widget (StatefulWidget) here
+          // to update the selectedIndex and change the body content.
+        },
+
+        destinations: [
+
+          // 1. Home Page Tab (Left)
+          NavigationDestination(
+            // The icon when the item is NOT selected (often outlined).
+            icon: Icon(Icons.home_outlined),
+            // The icon when the item IS selected (often filled).
+            selectedIcon: Icon(Icons.home), // Filled icon for selected state
+            // The text label displayed below the icon.
+            label: 'Home',
+          ),
+
+          // 2. About Page Tab (Middle)
+          NavigationDestination(
+            icon: Icon(Icons.contact_page_outlined),
+            selectedIcon: Icon(Icons.contact_page),
+            label: 'Contact',
+          ),
+
+          // 3. Profile Page Tab (Right)
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
       ),
     );
