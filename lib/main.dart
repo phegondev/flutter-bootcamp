@@ -72,13 +72,12 @@ class HomeScreen extends StatelessWidget {
 
 
 
-
-      //COLUMN WIDGET & PROPERTIES
-      // COLUMN WDIGET wrapped with container and center widget
       body: Center(
         child: Container(
         
-          width: 150,
+        //if you comment out the width and heigth it will by default take the width and heigth of the child element
+        //in this case the ROW
+          width: 300,
           height: 300,
         
           decoration: BoxDecoration(
@@ -87,11 +86,11 @@ class HomeScreen extends StatelessWidget {
             color: Colors.teal.shade50,
           ),
         
-        // In the Column widget, children items are placed along the vertical axis (top to bottom)
-          child: Column(
+        // A Row arranges its children horizontally (from left to right), horizontal staclking.
+          child: Row(
 
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,// controls vertical spacing
-            crossAxisAlignment: CrossAxisAlignment.stretch, //controls horizontal spacing 
+            mainAxisAlignment: MainAxisAlignment.spaceBetween, //arranges items from left to right
+            crossAxisAlignment: CrossAxisAlignment.center,////arranges items from top to bottom
           
             children: [
               
