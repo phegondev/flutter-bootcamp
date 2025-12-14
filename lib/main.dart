@@ -93,10 +93,12 @@ class HomeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,////arranges items from top to bottom
           
             children: [
-              
-              _myBox(Colors.red.shade400, 100),
-              _myBox(Colors.orange.shade400, 60),
-              _myBox(Colors.yellow.shade400, 100),
+              //Expanded Must Fill ALl Availabnle Space and forced the child elememnt to grow. use when you want the widget to fill the available space
+              //Extended May not fill and doesn't force the child element to grow. use when you want the widget to grow only if space is availabe
+              // This box will take up remaining space
+              Expanded(child: _myBox(Colors.red.shade400, 50)),
+              Expanded(child: _myBox(Colors.orange.shade400, 60)),
+              Expanded(child: _myBox(Colors.yellow.shade400, 30)),
               
             ],
           ),
