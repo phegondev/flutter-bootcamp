@@ -39,6 +39,15 @@ class MyApp extends StatelessWidget {
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  Widget _myBox(Color color, double width) {
+    return Container(
+      width: width,
+      height: 40,
+      color: color,
+      margin: EdgeInsets.symmetric(vertical: 5),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // Scaffold provides the standard layout structure (like an AppBar, body, etc.).
@@ -63,39 +72,37 @@ class HomeScreen extends StatelessWidget {
 
 
 
-      // The 'body' is the main content area of the screen, below the AppBar.
-      //Padding WIDGET & PROPERTIES
-      body: Padding(
-        //   // padding: const EdgeInsets.all(20.0),
-        //   // padding: const EdgeInsets.fromLTRB(50.0, 20.0, 0, 0),
-        padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),
 
+      //COLUMN WIDGET & PROPERTIES
+      // COLUMN WDIGET wrapped with container and center widget
+      body: Center(
         child: Container(
-          height: 200,
+        
           width: 150,
-
-          // CONTAINER'S UNIQUE PROPERTY: 'decoration'
-          // Creates a visible boundary (border) for the box.
+          height: 300,
+        
           decoration: BoxDecoration(
-            color: Colors.red.shade100,
-            border: Border.all(color: Colors.red.shade700, width: 3),
-            borderRadius: BorderRadius.circular(8.0),
+            border: Border.all(color: Colors.teal, width: 3),
+            borderRadius: BorderRadius.circular(10),
+            color: Colors.teal.shade50,
           ),
+        
+        // In the Column widget, children items are placed along the vertical axis (top to bottom)
+          child: Column(
 
-          // CONTAINER'S PADDING: This creates INTERNAL space
-          // It pushes the text content 30 pixels away from the red border on all sides.
-          padding: EdgeInsets.all(30),
-
-          // padding: EdgeInsets.fromLTRB(50, 20, 0, 10),
-          child: Text(
-            'Hello world wihin a container widget inside a padding widget',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 15),
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,// controls vertical spacing
+            crossAxisAlignment: CrossAxisAlignment.stretch, //controls horizontal spacing 
+          
+            children: [
+              
+              _myBox(Colors.red.shade400, 100),
+              _myBox(Colors.orange.shade400, 60),
+              _myBox(Colors.yellow.shade400, 100),
+              
+            ],
           ),
         ),
       ),
-
-
 
       bottomNavigationBar: NavigationBar(
         selectedIndex:
