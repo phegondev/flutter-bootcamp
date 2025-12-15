@@ -70,41 +70,47 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-     
-      // ListView.builder (Optimized for long/infinite lists)
-      body: ListView.builder(
-        // Total number of items that will appear in the list
-        itemCount: 50,
 
-        // This function builds each list item on demand
-        // It only creates widgets that are currently visible on the screen
-        itemBuilder: (BuildContext context, int index) {
-          // Each item in the list is a ListTile widget
-          return ListTile(
-            // Icon displayed at the start (left side) of the list item
-            leading: Icon(Icons.list_alt),
+      //SingleChildScrollView build the entire widget immediatele while
+      //ListView.builder is LAzy and only Builds widgets only when needed
+      //i.e it only build the widgte when more items are needed
 
-            // Main text of the list item
-            // The index changes for every item (0 – 49)
-            title: Text('ListView Item Number $index'),
+      // SingleChildScrollView (For a single, long content block)
+      body: SingleChildScrollView(
 
-            // Smaller text shown below the title
-            subtitle: Text('Only visible items are built!'),
+        // The direction of scrolling (usually vertical).
+        scrollDirection: Axis.vertical,
 
-            // Icon displayed at the end (right side) of the list item
-            trailing: Icon(Icons.arrow_forward_ios, size: 14),
+        // This Column defines a large area that will require scrolling.
+        child: Column(
+          
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
 
-            // Called when the user taps on the list item
-            onTap: () {
-              // You can navigate, show a dialog, or perform any action here
-            },
-          );
-        },
+            Text(
+              'Single Child Scroll View demo',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            Divider(),
 
-        // Adds vertical spacing (padding) around the entire ListView
-        padding: const EdgeInsets.symmetric(vertical: 8.0),
+            Container(
+              height: 1200,
+              color: Colors.yellow.shade100,
+              child: Text(
+                'This whole block is 1200 pixel tall',
+                textAlign: TextAlign.center,
+              ),
+            ),
+
+            SizedBox(height: 50,),
+
+            Text('End of scroll content', 
+            style: TextStyle(fontSize: 20, color: Colors.blue),)
+
+            
+          ],
+        ),
       ),
-
 
       bottomNavigationBar: NavigationBar(
         selectedIndex:
