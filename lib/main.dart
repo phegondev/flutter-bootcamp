@@ -39,14 +39,14 @@ class MyApp extends StatelessWidget {
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  Widget _myBox(Color color, double width) {
-    return Container(
-      width: width,
-      height: 40,
-      color: color,
-      margin: EdgeInsets.symmetric(vertical: 5),
-    );
-  }
+  // Widget _myBox(Color color, double width) {
+  //   return Container(
+  //     width: width,
+  //     height: 40,
+  //     color: color,
+  //     margin: EdgeInsets.symmetric(vertical: 5),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -70,38 +70,49 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-
-
+      //IMAGE ASSETS ND NETWEROK IMAGE
       body: Center(
-        child: Container(
-        
-        //if you comment out the width and heigth it will by default take the width and heigth of the child element
-        //in this case the ROW
-          width: 300,
-          height: 300,
-        
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.teal, width: 3),
-            borderRadius: BorderRadius.circular(10),
-            color: Colors.teal.shade50,
-          ),
-        
-        // A Row arranges its children horizontally (from left to right), horizontal staclking.
-          child: Row(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            // Local asset image
+            Container(
+              width: 150,
+              height: 150,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.blue, width: 2),
+              ),
+              child: Image.asset(
+                'images/flutter_logo.jpg',
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Center(child: Text('Local Image Not Founf'));
+                },
+              ),
+            ),
 
-            mainAxisAlignment: MainAxisAlignment.spaceBetween, //arranges items from left to right
-            crossAxisAlignment: CrossAxisAlignment.center,////arranges items from top to bottom
-          
-            children: [
-              //Expanded Must Fill ALl Availabnle Space and forced the child elememnt to grow. use when you want the widget to fill the available space
-              //Extended May not fill and doesn't force the child element to grow. use when you want the widget to grow only if space is availabe
-              // This box will take up remaining space
-              Expanded(child: _myBox(Colors.red.shade400, 50)),
-              Expanded(child: _myBox(Colors.orange.shade400, 60)),
-              Expanded(child: _myBox(Colors.yellow.shade400, 30)),
-              
-            ],
-          ),
+            // Network image
+            Container(
+              width: 150,
+              height: 150,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.blue, width: 2),
+              ),
+              child: Image.network(
+                'https://picsum.photos/id/250/200/200',
+                fit: BoxFit.contain,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return Center(child: CircularProgressIndicator());
+                },
+                errorBuilder: (context, error, stackTrace) {
+                  return Center(
+                    child: Text('Error getting Image from network'),
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
 
