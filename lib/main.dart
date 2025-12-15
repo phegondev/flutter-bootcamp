@@ -70,32 +70,39 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      //LIST VIEW IS USED TO DISPLAY A SCrollable list of items on a screen.
-      //it's ideal for displayinf a small amount of items list on a screen
+     
+      // ListView.builder (Optimized for long/infinite lists)
+      body: ListView.builder(
+        // Total number of items that will appear in the list
+        itemCount: 50,
 
-      // Use this for a small, fixed list (e.g., a menu of 4 settings)
-      body: ListView(
+        // This function builds each list item on demand
+        // It only creates widgets that are currently visible on the screen
+        itemBuilder: (BuildContext context, int index) {
+          // Each item in the list is a ListTile widget
+          return ListTile(
+            // Icon displayed at the start (left side) of the list item
+            leading: Icon(Icons.list_alt),
 
-        padding: EdgeInsets.all(16.0),
+            // Main text of the list item
+            // The index changes for every item (0 – 49)
+            title: Text('ListView Item Number $index'),
 
-        children: [
-          //a ListTile widget is a ready-made row layout commonly used in lists
-          // A single list item representing "Account Settings"
-          ListTile(title: Text("Account Settings")),
-          Divider(),
-          ListTile(title: Text("Privacy Settings")),
-          Divider(),
-          ListTile(title: Text("About App")),
-          Divider(),
-          ListTile(title: Text("Item 1")),
-          Divider(),
-          ListTile(title: Text("Item 2")),
-          Divider(),
-          ListTile(title: Text("Item 3")),
-          Divider(),
-          ListTile(title: Text("Last Item")),
-        ],
+            // Smaller text shown below the title
+            subtitle: Text('Only visible items are built!'),
 
+            // Icon displayed at the end (right side) of the list item
+            trailing: Icon(Icons.arrow_forward_ios, size: 14),
+
+            // Called when the user taps on the list item
+            onTap: () {
+              // You can navigate, show a dialog, or perform any action here
+            },
+          );
+        },
+
+        // Adds vertical spacing (padding) around the entire ListView
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
       ),
 
 
