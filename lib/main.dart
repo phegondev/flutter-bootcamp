@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/widgets/my_card_widget.dart';
 
 void main() {
   runApp(const MyApp());
@@ -61,8 +62,6 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-
-
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16.0),
 
@@ -75,51 +74,56 @@ class HomeScreen extends StatelessWidget {
             ),
             SizedBox(height: 20),
 
-            Card(
-              //means the card is raised 4 logical pixels above the background.
-              elevation: 4.0,
-              color: Colors.deepPurple.withValues(alpha: 0.05),
-
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: BorderSide(
-                  color: Colors.deepPurple.withValues(alpha: 0.5),
-                  width: 1.5,
-                ),
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(8.0),
-
-                child: ListTile(
-                  leading: Icon(
-                    Icons.account_circle,
-                    color: Colors.deepPurple,
-                    size: 36,
-                  ),
-                  title: Text(
-                    ' Account Summary',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.deepPurple,
-                    ),
-                  ),
-                  subtitle: Padding(
-                    padding: EdgeInsets.only(top: 4.0),
-                    child: Text(
-                      'Standard shadow (elevation 4.0) for main content blocks.',
-                    ),
-                  ),
-                ),
-              ),
+            //REUSABLE CARD CUSTOM WIDGET
+            MyCardWidget(
+              color: Colors.blue,
+              elevation: 1.0,
+              title: 'Card 1: Account Summary',
+              subtitle:
+                  'Standard shadow (elevation 4.0) for main content blocks.',
+              icon: Icons.account_circle,
             ),
+
+            SizedBox(height: 10),
+
+            MyCardWidget(
+              color: Colors.lightGreen,
+              elevation: 1.0,
+              title: 'Card 2: Priority Alert',
+              subtitle:
+                  'Standard shadow (elevation 4.0) for main content blocks.',
+              icon: Icons.priority_high,
+            ),
+
+            SizedBox(height: 10),
+
+            MyCardWidget(
+              color: Colors.orange,
+              elevation: 1.0,
+              title: 'Card 3: Setting Icon',
+              subtitle:
+                  'Standard shadow (elevation 4.0) for main content blocks.',
+              icon: Icons.settings_applications,
+            ),
+
+            SizedBox(height: 10),
+
+            MyCardWidget(
+              color: Colors.grey,
+              elevation: 1.0,
+              title: 'Card 4: Account Summary',
+              subtitle:
+                  'Standard shadow (elevation 4.0) for main content blocks.',
+              icon: Icons.account_circle,
+            ),
+
+            SizedBox(height: 10),
 
             SizedBox(height: 1000),
             Center(child: Text("...Scrolable area ends")),
           ],
         ),
       ),
-
-
 
       bottomNavigationBar: NavigationBar(
         selectedIndex:
