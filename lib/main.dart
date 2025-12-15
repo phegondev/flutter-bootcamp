@@ -70,51 +70,34 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      //IMAGE ASSETS ND NETWEROK IMAGE
-      body: Center(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            // Local asset image
-            Container(
-              width: 150,
-              height: 150,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.blue, width: 2),
-              ),
-              child: Image.asset(
-                'images/flutter_logo.jpg',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Center(child: Text('Local Image Not Founf'));
-                },
-              ),
-            ),
+      //LIST VIEW IS USED TO DISPLAY A SCrollable list of items on a screen.
+      //it's ideal for displayinf a small amount of items list on a screen
 
-            // Network image
-            Container(
-              width: 150,
-              height: 150,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.blue, width: 2),
-              ),
-              child: Image.network(
-                'https://picsum.photos/id/250/200/200',
-                fit: BoxFit.contain,
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) return child;
-                  return Center(child: CircularProgressIndicator());
-                },
-                errorBuilder: (context, error, stackTrace) {
-                  return Center(
-                    child: Text('Error getting Image from network'),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
+      // Use this for a small, fixed list (e.g., a menu of 4 settings)
+      body: ListView(
+
+        padding: EdgeInsets.all(16.0),
+
+        children: [
+          //a ListTile widget is a ready-made row layout commonly used in lists
+          // A single list item representing "Account Settings"
+          ListTile(title: Text("Account Settings")),
+          Divider(),
+          ListTile(title: Text("Privacy Settings")),
+          Divider(),
+          ListTile(title: Text("About App")),
+          Divider(),
+          ListTile(title: Text("Item 1")),
+          Divider(),
+          ListTile(title: Text("Item 2")),
+          Divider(),
+          ListTile(title: Text("Item 3")),
+          Divider(),
+          ListTile(title: Text("Last Item")),
+        ],
+
       ),
+
 
       bottomNavigationBar: NavigationBar(
         selectedIndex:
