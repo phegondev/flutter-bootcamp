@@ -39,15 +39,6 @@ class MyApp extends StatelessWidget {
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  // Widget _myBox(Color color, double width) {
-  //   return Container(
-  //     width: width,
-  //     height: 40,
-  //     color: color,
-  //     margin: EdgeInsets.symmetric(vertical: 5),
-  //   );
-  // }
-
   @override
   Widget build(BuildContext context) {
     // Scaffold provides the standard layout structure (like an AppBar, body, etc.).
@@ -71,46 +62,64 @@ class HomeScreen extends StatelessWidget {
       ),
 
 
-      //SingleChildScrollView build the entire widget immediatele while
-      //ListView.builder is LAzy and only Builds widgets only when needed
-      //i.e it only build the widgte when more items are needed
 
-      // SingleChildScrollView (For a single, long content block)
       body: SingleChildScrollView(
+        padding: EdgeInsets.all(16.0),
 
-        // The direction of scrolling (usually vertical).
-        scrollDirection: Axis.vertical,
-
-        // This Column defines a large area that will require scrolling.
         child: Column(
-          
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-
             Text(
-              'Single Child Scroll View demo',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              'Cards Demonstration',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
-            Divider(),
+            SizedBox(height: 20),
 
-            Container(
-              height: 1200,
-              color: Colors.yellow.shade100,
-              child: Text(
-                'This whole block is 1200 pixel tall',
-                textAlign: TextAlign.center,
+            Card(
+              //means the card is raised 4 logical pixels above the background.
+              elevation: 4.0,
+              color: Colors.deepPurple.withValues(alpha: 0.05),
+
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+                side: BorderSide(
+                  color: Colors.deepPurple.withValues(alpha: 0.5),
+                  width: 1.5,
+                ),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(8.0),
+
+                child: ListTile(
+                  leading: Icon(
+                    Icons.account_circle,
+                    color: Colors.deepPurple,
+                    size: 36,
+                  ),
+                  title: Text(
+                    ' Account Summary',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.deepPurple,
+                    ),
+                  ),
+                  subtitle: Padding(
+                    padding: EdgeInsets.only(top: 4.0),
+                    child: Text(
+                      'Standard shadow (elevation 4.0) for main content blocks.',
+                    ),
+                  ),
+                ),
               ),
             ),
 
-            SizedBox(height: 50,),
-
-            Text('End of scroll content', 
-            style: TextStyle(fontSize: 20, color: Colors.blue),)
-
-            
+            SizedBox(height: 1000),
+            Center(child: Text("...Scrolable area ends")),
           ],
         ),
       ),
+
+
 
       bottomNavigationBar: NavigationBar(
         selectedIndex:
