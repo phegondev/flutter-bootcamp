@@ -37,8 +37,22 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class HomeScreen extends StatelessWidget {
+
+
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+
+
+//_The class is private. and can only be accessed withing this dart file
+class _HomeScreenState extends State<HomeScreen> {
+
+  int _selectedIndex = 0;
+
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +75,8 @@ class HomeScreen extends StatelessWidget {
           Icon(Icons.account_circle, size: 28, color: Colors.grey),
         ],
       ),
+
+
 
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16.0),
@@ -87,7 +103,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 10),
 
             MyCardWidget(
-              color: Colors.lightGreen,
+              color: Colors.green,
               elevation: 1.0,
               title: 'Card 2: Priority Alert',
               subtitle:
@@ -98,7 +114,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 10),
 
             MyCardWidget(
-              color: Colors.orange,
+              color: Colors.purple,
               elevation: 1.0,
               title: 'Card 3: Setting Icon',
               subtitle:
@@ -109,7 +125,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 10),
 
             MyCardWidget(
-              color: Colors.grey,
+              color: Colors.black,
               elevation: 1.0,
               title: 'Card 4: Account Summary',
               subtitle:
@@ -125,27 +141,25 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
 
+
+
       bottomNavigationBar: NavigationBar(
-        selectedIndex:
-            0, //since this is a stateless widget we hardcoded it to zero
-        // It runs when a user taps a bar item.
+        selectedIndex: _selectedIndex,
+
         onDestinationSelected: (int index) {
-          // You would typically use a State widget (StatefulWidget) here
-          // to update the selectedIndex and change the body content.
+          setState(() {
+            _selectedIndex = index;
+          });
         },
 
         destinations: [
           // 1. Home Page Tab (Left)
           NavigationDestination(
-            // The icon when the item is NOT selected (often outlined).
             icon: Icon(Icons.home_outlined),
-            // The icon when the item IS selected (often filled).
-            selectedIcon: Icon(Icons.home), // Filled icon for selected state
-            // The text label displayed below the icon.
+            selectedIcon: Icon(Icons.home),
             label: 'Home',
           ),
 
-          // 2. About Page Tab (Middle)
           NavigationDestination(
             icon: Icon(Icons.contact_page_outlined),
             selectedIcon: Icon(Icons.contact_page),
