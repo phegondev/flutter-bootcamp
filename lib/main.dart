@@ -87,7 +87,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 10),
 
             MyCardWidget(
-              color: Colors.lightGreen,
+              color: Colors.green,
               elevation: 1.0,
               title: 'Card 2: Priority Alert',
               subtitle:
@@ -98,7 +98,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 10),
 
             MyCardWidget(
-              color: Colors.orange,
+              color: Colors.purple,
               elevation: 1.0,
               title: 'Card 3: Setting Icon',
               subtitle:
@@ -109,7 +109,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 10),
 
             MyCardWidget(
-              color: Colors.grey,
+              color: Colors.black,
               elevation: 1.0,
               title: 'Card 4: Account Summary',
               subtitle:
