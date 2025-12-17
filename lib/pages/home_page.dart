@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/pages/contact_page.dart';
+import 'package:flutter_app/pages/country_info.dart';
 import 'package:flutter_app/pages/form.dart';
 import 'package:flutter_app/pages/profile_page.dart';
 
@@ -28,7 +28,7 @@ class _HomeScreenState extends State<HomePage> {
     return Scaffold(
       // AppBar is the header/navigation bar at the top of the screen.
       appBar: AppBar(
-        title: Text('My First Mobile App'),
+        title: Text('Country Into App',),
         centerTitle: true,
 
         // The background color of the AppBar.
@@ -51,9 +51,9 @@ class _HomeScreenState extends State<HomePage> {
       ),
 
       body: _selectedIndex == 0
-          ? MyFormWidget()
+          ? CountryInfo()
           : _selectedIndex == 1
-          ? ContactPage()
+          ? MyFormWidget()
           : ProfilePage(),
 
 
