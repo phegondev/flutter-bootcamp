@@ -4,6 +4,9 @@ import 'package:state_manage/providerExample/pages/counter_provider_page.dart';
 import 'package:state_manage/providerExample/providers/counter_provider.dart';
 
 void main() {
+  
+  // ChangeNotifierProvider is placed ABOVE the root widget tree
+  //All widgets that listen to CounterProvider must be below ONE ChangeNotifierProvider in the widget tree.
   runApp(
     ChangeNotifierProvider(
       create: (BuildContext context) => CounterProvideService(),
