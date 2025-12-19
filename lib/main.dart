@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:state_manage/riverpodExample/pages/counter_riverpod_example.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:state_manage/blocExample/bloc/bloc_cubit.dart';
+import 'package:state_manage/blocExample/pages/bloc_page.dart';
 
 void main() {
-  runApp(
-    ProviderScope(child: MyApp())
-  );
+  // Provide Cubit to widget tree
+  runApp(BlocProvider(create: (_) => CounterCubit(), child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -17,10 +17,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'State Management Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: CounterRiverPodExample(),
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      home: CounterBlocPageExample(),
     );
   }
 }

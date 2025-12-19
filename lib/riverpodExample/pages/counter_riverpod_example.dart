@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:state_manage/riverpodExample/state/counter_state.dart';
 
+
 // ConsumerWidget listens to providers
 class CounterRiverPodExample extends ConsumerWidget {
   const CounterRiverPodExample({super.key});
