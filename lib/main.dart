@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:state_manage/counter_page.dart';
+import 'package:provider/provider.dart';
+import 'package:state_manage/providerExample/pages/counter_provider_page.dart';
+import 'package:state_manage/providerExample/providers/counter_provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (BuildContext context) => CounterProvideService(),
+      child: MyApp(),
+      ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -17,7 +24,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: CounterPageExample(),
+      home: CounterProviderPageStructure(),
     );
   }
 }
