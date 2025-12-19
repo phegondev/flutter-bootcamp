@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:state_manage/providerExample/pages/counter_provider_page.dart';
-import 'package:state_manage/providerExample/providers/counter_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:state_manage/riverpodExample/pages/counter_riverpod_example.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (BuildContext context) => CounterProvideService(),
-      child: MyApp(),
-      ),
+    ProviderScope(child: MyApp())
   );
 }
 
@@ -24,7 +20,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: CounterProviderPageStructure(),
+      home: CounterRiverPodExample(),
     );
   }
 }
